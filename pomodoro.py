@@ -67,8 +67,11 @@ def fmt_time(seconds):
 
 def load_history():
     if os.path.exists(HISTORY_FILE):
-        with open(HISTORY_FILE) as f:
-            return json.load(f)
+        try:
+            with open(HISTORY_FILE) as f:
+                return json.load(f)
+        except (json.JSONDecodeError, KeyError):
+            pass
     return {"sessions": 0, "total_work_min": 0, "log": []}
 
 def save_history(data):
